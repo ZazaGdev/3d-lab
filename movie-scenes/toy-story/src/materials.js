@@ -29,9 +29,14 @@ const COLOR_MAPS = new Set(['floorColor', 'woodColor', 'cardColor']);
 // Seen at grazing angles across the room: these get the renderer's full anisotropy.
 const WIDE_MAPS = new Set(['floorColor', 'floorNormal', 'floorRough', 'paperNormal', 'plasterNormal']);
 
-const loader = new THREE.TextureLoader();
+// Decoded off the main thread (fetch and createImageBitmap) and flipped as they decode. An
+// <img> is decoded on the main thread when it is first uploaded, 5-44 ms a map, which added
+// about 180 ms to one start-up frame. The maps' sRGB profiles need no colour conversion.
+const loader = new THREE.ImageBitmapLoader().setOptions({ imageOrientation: 'flipY', premultiplyAlpha: 'none' });
 async function load(key) {
-  const tex = await loader.loadAsync(FILES[key].href);
+  const tex = new THREE.Texture(await loader.loadAsync(FILES[key].href));
+  tex.flipY = false;
+  tex.needsUpdate = true;
   tex.wrapS = THREE.RepeatWrapping;
   tex.wrapT = THREE.RepeatWrapping;
   tex.colorSpace = COLOR_MAPS.has(key) ? THREE.SRGBColorSpace : THREE.NoColorSpace;
@@ -57,10 +62,14 @@ function tiled(key, rx, ry = rx) {
   return tiles.get(id);
 }
 
+// The shared maps some material samples through `tile` (the floor and wood use copies only).
+const sampled = new Set();
+
 // A shared map sampled at a repeat (and rotation) in UV units, the same transform as a
 // texture's repeat and rotation (centre 0, 0). The normal map's tangent frame comes from the
 // mesh UVs either way.
 function tile(key, rx, ry = rx, rotation = 0) {
+  sampled.add(maps[key]);
   let st = uv();
   if (rotation) {
     const c = Math.cos(rotation);
@@ -88,6 +97,11 @@ export function applyMaterialAnisotropy(renderer) {
     t.anisotropy = WIDE_MAPS.has(t.userData.key) ? max : Math.min(8, max);
     t.needsUpdate = true;
   }
+}
+
+// Every map a material uses, for uploading them one at a time before the first render.
+export function materialTextures() {
+  return [...sampled, ...tiles.values()];
 }
 
 const v2 = (s) => new THREE.Vector2(s, s);

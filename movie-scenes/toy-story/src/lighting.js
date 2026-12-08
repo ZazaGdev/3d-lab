@@ -107,19 +107,27 @@ export function createLighting(scene) {
 
 // Renders the lit room once into a cube map from the middle of the room and uses it as the
 // environment: the floor and glossy things reflect the real window and walls, and every
-// material picks up a soft, room-coloured bounce. `warmUp(render)`, when given, runs first
-// with the capture's render, so the caller can build the capture's shaders and pipelines in
-// small steps (see main.js) before the one real capture.
-export async function captureEnvironment(renderer, scene, warmUp = null, intensity = 0.55) {
+// material picks up a soft, room-coloured bounce. `startup`, when given, holds main.js's
+// `warmUp(render)`, run first with the capture's render so the capture's shaders and
+// pipelines are built in small steps before the one real capture, and `settle()`, which
+// waits for the pipelines compiling in the background.
+export async function captureEnvironment(renderer, scene, startup = null, intensity = 0.55) {
   const target = new THREE.CubeRenderTarget(256, { type: THREE.HalfFloatType });
   const cubeCamera = new THREE.CubeCamera(0.05, 20, target);
   cubeCamera.position.set(0, 1.3, 0.3);
   scene.add(cubeCamera);
   const render = () => cubeCamera.update(renderer, scene);
-  if (warmUp) await warmUp(render);
+  if (startup) await startup.warmUp(render);
   render();
   scene.remove(cubeCamera);
   const pmrem = new THREE.PMREMGenerator(renderer);
+  if (startup?.async) {
+    // While pipelines compile in the background a first prefilter only asks for its own
+    // (on WebGPU it draws nothing); it is thrown away once they are ready. WebGL 2 builds
+    // its programs as it draws, so it skips this.
+    pmrem.fromCubemap(target.texture).dispose();
+    await startup.settle();
+  }
   const env = pmrem.fromCubemap(target.texture);
   pmrem.dispose();
   scene.environment = env.texture;

@@ -8,7 +8,7 @@ import { buildTvCorner } from './clutter-tv.js';
 import { buildFloorClutter } from './clutter-floor.js';
 import { buildToyClutter } from './clutter-toys.js';
 
-// `breathe()` lets the browser paint after the desk, so no single build task runs long.
+// `breathe()` lets the browser paint after each area, so no single build task runs long.
 export async function buildClutter(scene, breathe) {
   // Every book in the clutter is drawn by one shared pair of instanced meshes.
   const books = new Books();
@@ -16,9 +16,13 @@ export async function buildClutter(scene, breathe) {
   buildDeskClutter(scene, books);
   await breathe();
   buildBedClutter(scene);
+  await breathe();
   buildWallClutter(scene, books);
+  await breathe();
   footprints.push(buildTvCorner(scene));
+  await breathe();
   footprints.push(...buildFloorClutter(scene, books));
+  await breathe();
   footprints.push(buildToyClutter(scene));
   books.build(scene);
   return footprints;

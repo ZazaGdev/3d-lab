@@ -19,12 +19,14 @@ export function seeded(seed) {
   };
 }
 
-// Shared with the clutter painters (art-paper.js, art-posters.js).
+// Shared with the clutter painters (art-paper.js, art-posters.js). Painted on the CPU: on a
+// GPU canvas Chrome compiles its own raster shaders for these drawings on the GPU process's
+// main thread, which every tab shares, and the browser stalled for 80-150 ms at a time.
 export function makeCanvas(w, h) {
   const c = document.createElement('canvas');
   c.width = w;
   c.height = h;
-  return [c, c.getContext('2d')];
+  return [c, c.getContext('2d', { willReadFrequently: true })];
 }
 
 export function toTexture(canvas, { repeat = false } = {}) {
@@ -47,9 +49,22 @@ export function applyAnisotropy(renderer) {
   }
 }
 
+// Every texture painted here, for uploading them one at a time before the first render.
+export function paintedTextures() {
+  return made;
+}
+
 // One puffy cloud: a flat-ish base with a row of round puffs on top, built as one path.
+// Also returns the path's bounds as [x0, y0, x1, y1].
 function cloudPath(cx, cy, w, rand) {
   const p = new Path2D();
+  const box = [Infinity, Infinity, -Infinity, -Infinity];
+  const grow = (x, y, rx, ry) => {
+    box[0] = Math.min(box[0], x - rx);
+    box[1] = Math.min(box[1], y - ry);
+    box[2] = Math.max(box[2], x + rx);
+    box[3] = Math.max(box[3], y + ry);
+  };
   const h = w * 0.42;
   const n = 4 + Math.floor(rand() * 3);
   for (let i = 0; i < n; i++) {
@@ -60,27 +75,36 @@ function cloudPath(cx, cy, w, rand) {
     const py = cy - bell * h * 0.45 - r * 0.15;
     p.moveTo(px + r, py);
     p.arc(px, py, r, 0, Math.PI * 2);
+    grow(px, py, r, r);
   }
   const bh = h * 0.42;
   p.moveTo(cx - w / 2 + bh, cy + bh / 2);
   p.ellipse(cx, cy + bh * 0.1, w / 2, bh * 0.75, 0, 0, Math.PI * 2);
-  return p;
+  grow(cx, cy + bh * 0.1, w / 2, bh * 0.75);
+  return [p, box];
 }
 
 export function drawCloud(ctx, cx, cy, w, rand, { shade = '#c3dcf0', white = '#ffffff' } = {}) {
   const seed = Math.floor(rand() * 1e9);
-  const path = (dx, dy) => {
-    const r2 = seeded(seed);
-    return cloudPath(cx + dx, cy + dy, w, r2);
+  // Each blurred fill is clipped to its cloud plus four blur radii, where the blur has faded
+  // to nothing: the same pixels, but the blur works on that patch instead of the whole
+  // canvas, and a wrapped copy that misses the canvas costs nothing.
+  const fill = (dy, blur, color) => {
+    const [path, box] = cloudPath(cx, cy + dy, w, seeded(seed));
+    const m = Math.ceil(blur * 4) + 2;
+    const x0 = Math.floor(box[0]) - m;
+    const y0 = Math.floor(box[1]) - m;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x0, y0, Math.ceil(box[2]) + m - x0, Math.ceil(box[3]) + m - y0);
+    ctx.clip();
+    ctx.filter = `blur(${blur}px)`;
+    ctx.fillStyle = color;
+    ctx.fill(path);
+    ctx.restore();
   };
-  ctx.save();
-  ctx.filter = `blur(${Math.max(1, w * 0.012)}px)`;
-  ctx.fillStyle = shade;
-  ctx.fill(path(0, w * 0.035));
-  ctx.filter = `blur(${Math.max(0.5, w * 0.004)}px)`;
-  ctx.fillStyle = white;
-  ctx.fill(path(0, 0));
-  ctx.restore();
+  fill(w * 0.035, Math.max(1, w * 0.012), shade);
+  fill(0, Math.max(0.5, w * 0.004), white);
 }
 
 // Sky-blue wallpaper with soft white clouds, seamless in both directions.
