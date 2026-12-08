@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3d-lab</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: #f6efe0;
+        color: #3a2a1e;
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      main {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 56px 20px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 32px;
+      }
+      .lede {
+        margin: 0 0 32px;
+        font-size: 17px;
+        color: #6b5443;
+      }
+      .card {
+        display: block;
+        padding: 20px 22px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #8cc4ea, #b9dcf3);
+        color: #1f3550;
+        text-decoration: none;
+        box-shadow: 0 4px 16px rgba(60, 40, 20, 0.15);
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+      }
+      .card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 22px rgba(60, 40, 20, 0.2);
+      }
+      .card h2 {
+        margin: 0 0 6px;
+        font-size: 20px;
+      }
+      .card p {
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>3d-lab</h1>
+      <p class="lede">Small experiments with 3D on the web, built in code with three.js.</p>
+      <a class="card" href="./movie-scenes/toy-story/">
+        <h2>Cloud bedroom</h2>
+        <p>A sunlit 1990s kid's bedroom with cloud wallpaper. Walk around at child height or fly the free camera.</p>
+      </a>
+    </main>
+  </body>
+</html>
