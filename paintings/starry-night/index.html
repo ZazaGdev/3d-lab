@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Starry Night | 3d-lab</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #1f3170;
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        color: #3a2a1e;
+      }
+      #app,
+      #app canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+      }
+      .chip {
+        position: fixed;
+        z-index: 2;
+        background: rgba(255, 249, 236, 0.9);
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      #back {
+        top: 14px;
+        left: 14px;
+        padding: 6px 12px;
+        text-decoration: none;
+        color: inherit;
+      }
+      #credit {
+        top: 56px;
+        left: 14px;
+        max-width: 300px;
+        padding: 4px 12px;
+        font-size: 12px;
+        line-height: 1.4;
+      }
+      #back-btn {
+        top: 14px;
+        right: 14px;
+        padding: 8px 14px;
+        border: 0;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+        color: #fff;
+        background: #2f4f9a;
+      }
+      #back-btn:hover {
+        background: #253f7d;
+      }
+      #fps {
+        top: 60px;
+        right: 14px;
+        padding: 4px 12px;
+        font-size: 13px;
+        font-variant-numeric: tabular-nums;
+      }
+      #fps[hidden] {
+        display: none;
+      }
+      #help {
+        left: 14px;
+        bottom: 14px;
+        right: 14px;
+        max-width: 760px;
+        padding: 8px 14px;
+      }
+      kbd {
+        display: inline-block;
+        min-width: 1.2em;
+        padding: 0 5px;
+        margin: 0 1px;
+        border: 1px solid #c9b48f;
+        border-bottom-width: 2px;
+        border-radius: 4px;
+        background: #fff;
+        font: 600 12px/1.6 ui-monospace, Consolas, monospace;
+        text-align: center;
+      }
+      #loading {
+        top: 14px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 6px 12px;
+        pointer-events: none;
+      }
+      #loading[hidden] {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <a id="back" class="chip" href="../../">&larr; 3d-lab</a>
+    <div id="credit" class="chip">
+      After Vincent van Gogh, <i>The Starry Night</i>, 1889, The Museum of Modern Art, New York.
+    </div>
+    <button id="back-btn" class="chip" type="button">Back to the painting (R)</button>
+    <div id="fps" class="chip" hidden></div>
+    <div id="loading" class="chip">Painting the night...</div>
+    <div id="help" class="chip"></div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bedroom in Arles | 3d-lab</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #1d2733;
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        color: #3a2a1e;
+      }
+      #app,
+      #app canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+      }
+      .chip {
+        position: fixed;
+        z-index: 2;
+        background: rgba(255, 249, 236, 0.9);
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      #back {
+        top: 14px;
+        left: 14px;
+        padding: 6px 12px;
+        text-decoration: none;
+        color: inherit;
+      }
+      #credit {
+        top: 56px;
+        left: 14px;
+        max-width: 300px;
+        padding: 4px 12px;
+        font-size: 12px;
+        line-height: 1.4;
+      }
+      #mode-btn {
+        top: 14px;
+        right: 14px;
+        padding: 8px 14px;
+        border: 0;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+        color: #fff;
+        background: #c8553d;
+      }
+      #mode-btn:hover {
+        background: #b0472f;
+      }
+      #fps {
+        top: 60px;
+        right: 14px;
+        padding: 4px 12px;
+        font-size: 13px;
+        font-variant-numeric: tabular-nums;
+      }
+      #fps[hidden] {
+        display: none;
+      }
+      #help {
+        left: 14px;
+        bottom: 14px;
+        right: 14px;
+        max-width: 760px;
+        padding: 8px 14px;
+      }
+      /* No empty pill while the room loads. */
+      #help:empty {
+        display: none;
+      }
+      kbd {
+        display: inline-block;
+        min-width: 1.2em;
+        padding: 0 5px;
+        margin: 0 1px;
+        border: 1px solid #c9b48f;
+        border-bottom-width: 2px;
+        border-radius: 4px;
+        background: #fff;
+        font: 600 12px/1.6 ui-monospace, Consolas, monospace;
+        text-align: center;
+      }
+      #lock-msg,
+      #loading {
+        top: 14px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 6px 12px;
+        pointer-events: none;
+      }
+      #lock-msg {
+        color: #b0472f;
+      }
+      #lock-msg[hidden],
+      #loading[hidden] {
+        display: none;
+      }
+      /* On narrow screens the top chips sit under the credit, clear of the mode button. */
+      @media (max-width: 560px) {
+        #loading,
+        #lock-msg {
+          top: 106px;
+          max-width: calc(100vw - 28px);
+          width: max-content;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <a id="back" class="chip" href="../../">&larr; 3d-lab</a>
+    <div id="credit" class="chip">
+      After Vincent van Gogh, <i>The Bedroom</i>, 1888, Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation).
+    </div>
+    <button id="mode-btn" class="chip" type="button">Free camera (C)</button>
+    <div id="fps" class="chip" hidden></div>
+    <div id="loading" class="chip">Building the room...</div>
+    <div id="lock-msg" class="chip" hidden>Could not lock the mouse. Click again, or use the free camera.</div>
+    <div id="help" class="chip"></div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

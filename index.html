@@ -13,7 +13,7 @@
         font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
       }
       main {
-        max-width: 720px;
+        max-width: 960px;
         margin: 0 auto;
         padding: 56px 20px;
       }
@@ -26,9 +26,14 @@
         font-size: 17px;
         color: #6b5443;
       }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
+        gap: 24px;
+      }
       .card {
         display: block;
-        padding: 20px 22px;
+        overflow: hidden;
         border-radius: 14px;
         background: linear-gradient(135deg, #8cc4ea, #b9dcf3);
         color: #1f3550;
@@ -40,12 +45,21 @@
         transform: translateY(-2px);
         box-shadow: 0 8px 22px rgba(60, 40, 20, 0.2);
       }
+      .card img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 10;
+        background: #d9cdb8;
+      }
       .card h2 {
         margin: 0 0 6px;
+        padding: 16px 22px 0;
         font-size: 20px;
       }
       .card p {
         margin: 0;
+        padding: 0 22px 20px;
       }
     </style>
   </head>
@@ -53,10 +67,28 @@
     <main>
       <h1>3d-lab</h1>
       <p class="lede">Small experiments with 3D on the web, built in code with three.js.</p>
+      <div class="grid">
       <a class="card" href="./movie-scenes/toy-story/">
+        <img src="./previews/toy-story.webp" alt="A sunlit kid's bedroom with cloud wallpaper, a wooden bed, a desk and toys on the floor" width="640" height="400" loading="lazy" />
         <h2>Cloud bedroom</h2>
         <p>A sunlit 1990s kid's bedroom with cloud wallpaper. Walk around at child height or fly the free camera.</p>
       </a>
+      <a class="card" href="./paintings/van-gogh-bedroom/" style="background: linear-gradient(135deg, #94b7cc, #e8c25a); color: #1f3550">
+        <img src="./previews/bedroom-in-arles.webp" alt="A bedroom with a yellow bed, two chairs and blue walls, painted in thick brush strokes" width="640" height="400" loading="lazy" />
+        <h2>Bedroom in Arles</h2>
+        <p>Van Gogh's 1888 painting of his bedroom as a room to walk in: flat colours, brush strokes and the view from his door.</p>
+      </a>
+      <a class="card" href="./paintings/starry-night/" style="background: linear-gradient(135deg, #6b8fd2, #ecd06a); color: #101c3d">
+        <img src="./previews/starry.webp" alt="A swirling blue night sky with glowing stars and a crescent moon over a dark cypress and a village" width="640" height="400" loading="lazy" />
+        <h2>The Starry Night</h2>
+        <p>Van Gogh's 1889 night sky over Saint-Remy as a place to look around: the painting's layers at real depths, and the world all round in its brushwork.</p>
+      </a>
+      <a class="card" href="./originals/pixel-garage/" style="background: linear-gradient(135deg, #2f8f86, #e6b347); color: #1f2a24">
+        <img src="./previews/pixel-garage.webp" alt="A pixel-art garage with a red car, a workbench, a pegboard of tools and a round green machine" width="640" height="400" loading="lazy" />
+        <h2>Pixel garage lab</h2>
+        <p>A cute pixel-art garage at night turned into a home inventor's lab, with glowing machines and a little round car. Walk around or fly the free camera.</p>
+      </a>
+      </div>
     </main>
   </body>
 </html>

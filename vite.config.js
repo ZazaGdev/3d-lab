@@ -15,6 +15,9 @@ export default defineConfig({
       input: {
         index: resolve(import.meta.dirname, 'index.html'),
         cloudBedroom: resolve(import.meta.dirname, 'movie-scenes/toy-story/index.html'),
+        vanGoghBedroom: resolve(import.meta.dirname, 'paintings/van-gogh-bedroom/index.html'),
+        pixelGarageLab: resolve(import.meta.dirname, 'originals/pixel-garage/index.html'),
+        starryNight: resolve(import.meta.dirname, 'paintings/starry-night/index.html'),
       },
     },
   },
