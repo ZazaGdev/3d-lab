@@ -18,6 +18,7 @@ export default defineConfig({
         vanGoghBedroom: resolve(import.meta.dirname, 'paintings/van-gogh-bedroom/index.html'),
         pixelGarageLab: resolve(import.meta.dirname, 'originals/pixel-garage/index.html'),
         starryNight: resolve(import.meta.dirname, 'paintings/starry-night/index.html'),
+        redKeep: resolve(import.meta.dirname, 'fan-art/red-keep/index.html'),
       },
     },
   },

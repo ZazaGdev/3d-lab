@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Red Keep diorama | 3d-lab</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        background: linear-gradient(#3f86dc, #8fc4f3 40%, #f5ecd9 72%, #eef4fb);
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        color: #2a1b20;
+      }
+      /* The canvas is sized to whole render pixels (main.js) and centred; the few CSS pixels
+         left over show a gradient close to the sky's around it. */
+      #app {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+      }
+      #app canvas {
+        display: block;
+        touch-action: none;
+        image-rendering: pixelated;
+      }
+      .chip {
+        position: fixed;
+        z-index: 2;
+        background: rgba(243, 230, 201, 0.92);
+        border-radius: 6px;
+        box-shadow: 0 2px 0 #2a1b20;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      #back {
+        top: 14px;
+        left: 14px;
+        padding: 6px 12px;
+        text-decoration: none;
+        color: inherit;
+      }
+      #quality,
+      #fps {
+        right: 14px;
+        padding: 4px 12px;
+        font-size: 13px;
+      }
+      #quality {
+        top: 14px;
+      }
+      #fps {
+        top: 50px;
+        font-variant-numeric: tabular-nums;
+      }
+      #fps[hidden] {
+        display: none;
+      }
+      #fan {
+        left: 14px;
+        bottom: 14px;
+        padding: 8px 12px;
+        font-size: 13px;
+        font-weight: 600;
+        color: #8c3a28;
+        pointer-events: none;
+      }
+      #help {
+        left: 92px;
+        bottom: 14px;
+        right: 14px;
+        max-width: 700px;
+        padding: 8px 14px;
+      }
+      kbd {
+        display: inline-block;
+        min-width: 1.2em;
+        padding: 0 5px;
+        margin: 0 1px;
+        border: 1px solid #c4ad78;
+        border-bottom-width: 2px;
+        border-radius: 3px;
+        background: #f3e6c9;
+        font: 600 12px/1.6 ui-monospace, Consolas, monospace;
+        text-align: center;
+      }
+      #loading {
+        top: 14px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 6px 12px;
+        pointer-events: none;
+      }
+      #loading[hidden] {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <a id="back" class="chip" href="../../">&larr; 3d-lab</a>
+    <div id="quality" class="chip">Quality: High</div>
+    <div id="fps" class="chip" hidden></div>
+    <div id="loading" class="chip">Building the keep...</div>
+    <div id="fan" class="chip">Fan art</div>
+    <div id="help" class="chip"></div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
